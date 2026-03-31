@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTU CGPA Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-content">
+      <div class="header-icon">🎓</div>
+      <div>
+        <h1>RTU CGPA Predictor</h1>
+        <p class="header-tagline">Smart CGPA Calculator for RTU Students</p>
+        <p class="header-subtitle">
+          Rajasthan Technical University &nbsp;&bull;&nbsp;
+          CSE &bull; DS &bull; IT &bull; AI &bull; IoT &bull; Civil &bull; Mechanical &bull; Electrical &bull; EC
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== SUMMARY CARD ===== -->
+    <section class="summary-section">
+      <div class="summary-card" id="summaryCard">
+        <div class="summary-label">Current CGPA</div>
+        <div class="summary-cgpa" id="summaryCgpa">—</div>
+        <div class="summary-meta" id="summaryMeta">Enter your SGPA to get started</div>
+      </div>
+
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-label">Semesters Completed</div>
+          <div class="stat-value" id="statSemCount">0 / 8</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Grade Points</div>
+          <div class="stat-value" id="statGradePoints">0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Credits Earned</div>
+          <div class="stat-value" id="statCredits">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEMESTER TABLE ===== -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Semester-wise Data</h2>
+        <div class="legend">
+          <span class="legend-dot actual"></span> Actual
+          <span class="legend-dot predicted"></span> Predicted
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="cgpaTable">
+          <thead>
+            <tr>
+              <th>Semester</th>
+              <th>Credits</th>
+              <th>SGPA <span class="hint">(0 – 10)</span></th>
+              <th>Grade Points</th>
+              <th>CGPA</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Rows injected by script.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-actions">
+        <button class="btn btn-reset" id="resetBtn">&#8635; Reset All</button>
+        <button class="btn btn-copy" id="copyBtn">&#128203; Copy Results</button>
+      </div>
+    </section>
+
+    <!-- ===== CHART ===== -->
+    <section class="card">
+      <div class="card-header">
+        <h2>CGPA Trend</h2>
+        <span class="chart-hint">Enter SGPA values to see your trend</span>
+      </div>
+      <div class="chart-container">
+        <canvas id="cgpaChart"></canvas>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="card how-it-works">
+      <div class="card-header">
+        <h2>How It Works</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-item">
+          <div class="how-icon">1️⃣</div>
+          <div>
+            <strong>Enter SGPA</strong>
+            <p>Type your SGPA (0–10) for each completed semester.</p>
+          </div>
+        </div>
+        <div class="how-item">
+          <div class="how-icon">2️⃣</div>
+          <div>
+            <strong>Instant Calculation</strong>
+            <p>Grade Points and CGPA update automatically after every keystroke.</p>
+          </div>
+        </div>
+        <div class="how-item">
+          <div class="how-icon">3️⃣</div>
+          <div>
+            <strong>Predict Future</strong>
+            <p>Enter expected SGPA for upcoming semesters to forecast your final CGPA.</p>
+          </div>
+        </div>
+        <div class="how-item">
+          <div class="how-icon">4️⃣</div>
+          <div>
+            <strong>Color Coding</strong>
+            <p>
+              <span class="pill green">≥ 8.0 Excellent</span>
+              <span class="pill yellow">≥ 6.0 Average</span>
+              <span class="pill red">&lt; 6.0 Low</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-dev">Website developed by <strong>Rhythm Gadiya</strong></p>
+      <div class="footer-links">
+        <a href="mailto:rhythmgadiya@gmail.com" class="footer-link">
+          <!-- Email icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          rhythmgadiya@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/rhythm-gadiya/" target="_blank" rel="noopener" class="footer-link">
+          <!-- LinkedIn icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/Rhxthx" target="_blank" rel="noopener" class="footer-link">
+          <!-- GitHub icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35
+              6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65
+              16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5
+              4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0
+              9 18.13V22"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+      <p class="footer-copy">&copy; 2025 RTU CGPA Predictor. For educational purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
